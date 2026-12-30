@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.HCMultiplicityOne.Challenge",
+  "solution_module": "Palomar.HCMultiplicityOne.Solution",
+  "theorem_names": [
+    "AutomorphicPeriods.HCMultiplicityOne.Localization.theoremA_of_geometry",
+    "AutomorphicPeriods.HCMultiplicityOne.TheoremA.multone",
+    "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.theoremAq_one",
+    "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.theoremSp",
+    "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremG",
+    "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremO_two",
+    "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremO",
+    "AutomorphicPeriods.HCMultiplicityOne.TheoremU.UDatum.thmU_one",
+    "AutomorphicPeriods.HCMultiplicityOne.RS.rsorbits",
+    "AutomorphicPeriods.HCMultiplicityOne.RS.rslp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

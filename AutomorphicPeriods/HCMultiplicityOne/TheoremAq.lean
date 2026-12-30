@@ -1,0 +1,8 @@
+module
+
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Setting
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Sigma
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Parity
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Core
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Sp6
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Sp6Cor

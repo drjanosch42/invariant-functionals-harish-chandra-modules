@@ -1,0 +1,8 @@
+module
+
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.BottomLayer
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.MultOne
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.Assembly
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.Core
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.FamilyConstancy
+public import AutomorphicPeriods.HCMultiplicityOne.TheoremA.Products

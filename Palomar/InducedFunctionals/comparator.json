@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.InducedFunctionals.Challenge",
+  "solution_module": "Palomar.InducedFunctionals.Solution",
+  "theorem_names": [
+    "AutomorphicPeriods.InducedFunctionals.TheoremN.theoremN",
+    "AutomorphicPeriods.InducedFunctionals.Weights.nzero_real",
+    "AutomorphicPeriods.InducedFunctionals.Route2.rigidity",
+    "AutomorphicPeriods.InducedFunctionals.Route2.corC",
+    "AutomorphicPeriods.InducedFunctionals.BC.bc_scalar",
+    "AutomorphicPeriods.InducedFunctionals.BC.bc_end_to_end"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

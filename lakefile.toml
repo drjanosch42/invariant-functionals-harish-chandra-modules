@@ -1,0 +1,30 @@
+name = "InvariantFunctionals"
+defaultTargets = ["Common", "InducedFunctionals", "HCMultiplicityOne"]
+
+# Lakefile of the repository: it declares the libraries of the repository. The Palomar
+# Challenge/Solution modules form one library, not a default target.
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Common"
+roots = ["AutomorphicPeriods.Common"]
+
+[[lean_lib]]
+name = "InducedFunctionals"  # paper [IndFunct]
+roots = ["AutomorphicPeriods.InducedFunctionals"]
+
+[[lean_lib]]
+name = "HCMultiplicityOne"   # paper [MultOne]; imports InducedFunctionals
+roots = ["AutomorphicPeriods.HCMultiplicityOne"]
+
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.HCMultiplicityOne.Challenge", "Palomar.HCMultiplicityOne.Solution", "Palomar.InducedFunctionals.Challenge", "Palomar.InducedFunctionals.Solution"]

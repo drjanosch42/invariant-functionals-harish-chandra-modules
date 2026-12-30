@@ -1,0 +1,6 @@
+module
+
+public import AutomorphicPeriods.HCMultiplicityOne.OGGP.Defs
+public import AutomorphicPeriods.HCMultiplicityOne.OGGP.Induction
+public import AutomorphicPeriods.HCMultiplicityOne.OGGP.Lemma3
+public import AutomorphicPeriods.HCMultiplicityOne.OGGP.Lemma1

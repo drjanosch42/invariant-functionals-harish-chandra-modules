@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Theorem numbers are those of the version of the paper of December 30, 2026.
+version: "v0.4"
+
+project:
+  name: "Continuity and non-vanishing of cohomologically induced functionals (partial Lean formalization)"
+  description: >-
+    Lean 4 / Mathlib formalization accompanying the paper "Continuity and non-vanishing of cohomologically
+    induced functionals" by Fabian Januszewski. The paper studies the equivariant functional which
+    cohomological induction attaches to a reductive pair and a character of the subgroup: its continuity for
+    the topology of the Casselman-Wallach globalization, its restriction to the bottom layer, and, for the
+    pair of GL_n in GL_{n+1} x GL_n over R and C, its comparison with the archimedean Rankin-Selberg integral.
+
+    The Comparator configuration selects six declarations. They prove the algebraic and analytic steps of the
+    theorems from the hypotheses stated in them; cohomological induction, D-modules and the Rankin-Selberg
+    integrals enter as hypotheses. In the numbering of the paper: Theorem 5.5 (TheoremN.theoremN), part of
+    Proposition 5.9 at one real place (Weights.nzero_real), Theorem 6.4 (i)-(iv) (Route2.rigidity), Corollary
+    6.7 (Route2.corC), the scalar of Theorem 6.22 (BC.bc_scalar) and part (ii) of Corollary 6.23 without the
+    assertion on the bottom layer (BC.bc_end_to_end).
+  authors:
+    - "Fabian Januszewski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Fabian Januszewski"
+
+# Omitted: repository (the submitted repository is the substantive development, shared by the formalizations of two papers).
+
+classification:
+  arxiv: ["math.RT"]
+  msc2020: ["22E47", "11F67", "11F70", "22E45", "22E50"]
+
+sources:
+  - title: "Continuity and non-vanishing of cohomologically induced functionals"
+    authors:
+      - "Fabian Januszewski"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Preprint, version of December 30, 2026; the arXiv identifier did not exist when this file was written."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the declarations of comparator.json (see alignment). The Lean statements are proved without
+    sorry and depend only on propext, Classical.choice and Quot.sound. They are conditional in the following
+    explicit sense.
+
+    Results of the paper which are not formalized are carried as named hypotheses (directory Deferred/, 29
+    wrappers: 28 Prop structures and the Prop definition LCK; listed in DEFERRED.md); literature inputs
+    (branching laws, Borel-Bott-Weil, Vogan-Zuckerman lowest weights, Jacquet's Rankin-Selberg functionals,
+    central character, a comparison of placements) are 8 named Prop structures in Hyp/, taken as explicit
+    hypotheses. Printed hypotheses are ordinary binders.
+
+    Some steps proved in the paper are hypotheses of the Lean statements outside Deferred/ and Hyp/: the
+    differentiation step hdiff, by which restriction maps Hom_H(V^infinity, psi_s) into Hom_{h,L}(V, psi_s)
+    (rigidity, corC); that b normalizes n (hideal; theoremN, nzero_real); the highest weight of the bottom
+    layer at mu = 0 (hk, hlast; nzero_real); the stability of B0 under K' and the bilinearity of the action of k on B0
+    (theoremN, nzero_real); that the restriction functor is faithful and preserves zero morphisms, and the
+    formula for rho by the Hard Duality isomorphisms (fields of RhoData; bc_scalar, bc_end_to_end); the isomorphisms Theta_K and Theta_* (bc_scalar, bc_end_to_end);
+    and, in bc_end_to_end, the linearity of the restriction functor (hsmul), aug_s != 0 (haug), the constant
+    non-zero value of the geometric augmentation at one vector (hl, hw), Lambda_s != 0 (hLambda) and the
+    density of the complement of E (hE). They are listed in DISCREPANCIES.md. The globalization V^infinity is
+    encoded by a topological vector space with a linear map from V of dense image; it is not constructed.
+
+    Hypothesis (T) of section 2.9 of the paper (the two factors of A_q(mu) are irreducible, essentially
+    tempered and cohomological), under which Corollary 6.7, Theorem 6.22 and Corollary 6.23 are printed, is
+    not expressible on the Lean data and is not a hypothesis of corC, bc_scalar and bc_end_to_end. These
+    theorems assume instead the inputs named in them, which the paper proves under (T). They do not prove the
+    printed statements without (T).
+
+    The divergences from the printed statements are summarized under fidelity.divergences and listed in
+    DISCREPANCIES.md of the library; partial rows are marked under alignment. The InducedFunctionals library
+    imports nothing from the HCMultiplicityOne library.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "Claude Sonnet 5.5", "Claude Haiku 5.5", "Claude Opus 5.6", "Claude Sonnet 5.6", "Mistral Large 4"]
+      framework: "Claude Code; opencode (Mistral)"
+  spend_usd: "not tracked"
+  notes: >-
+    The author fixed the scope, the results to be formalized and the way in which unformalized inputs are
+    carried. The Lean code, its documentation and this metadata were written by AI agents under these decisions.
+    The author takes full responsibility for the text and the mathematics.
+
+fidelity:
+  divergences: >-
+    Steps proved in the paper and assumed in Lean (DISCREPANCIES.md of the library, D-01, D-02, D-10, D-17,
+    D-18, D-21, D-25, D-28): the differentiation step hdiff; hideal; hk, hlast; hsmul, haug, hl, hw, hLambda,
+    hE; stability of the subspace B0 under K' (D-17); bilinearity of the action of k on B0, which in Lean is not
+    tied to the action of K' (D-18); the properties of the restriction functor and the formula for rho in RhoData
+    (D-25).
+
+    bc_end_to_end is a part of Corollary 6.23: part (i) ((BC_mod), hence (BC_fun), (BC_weak) and ker rho = 0)
+    and the assertion of part (ii) that eta_s vanishes on the bottom layer for every s if Hom_L(B, epsilon) =
+    0 are not in its conclusion (D-45).
+
+    nzero_real is a part of Proposition 5.9: complex places, several places, the twist by characters of
+    pi_0(G) and the assertion Hom_L(B, epsilon) != 0 are not in its conclusion (D-46).
+
+    bc_scalar takes the isomorphisms Theta_K and Theta_* as given and states the identity before the base
+    change isomorphism; Theorem 6.22 asserts their existence (D-47).
+
+    Hypothesis (T) is not a hypothesis of corC, bc_scalar, bc_end_to_end; their inputs are proved in the paper
+    under (T) (D-48).
+
+    The hypotheses (Coh1)-(Coh4), (Coh6) of Theorem 5.5 are replaced by the consequences used in the proof
+    (D-12). Among these, NonvanishingCriterion is one implication of Theorem 2.20 of the paper:
+    condition (iii) implies that the functional is non-zero. It is assumed without conditions (i), (ii) of the
+    theorem and without its hypotheses on the inducing data (p = h, D = L, one-dimensional X and Y, (sum) and
+    (num), the component condition, the fair range); in the paper all of them hold in the case used.
+
+    rigidity: the closedness of E is not assumed (a stronger statement), and the supplement of Theorem 6.4 on
+    a vector v_0 with Lambda_s(v_0) = 1 is not included; it is contained in corC. In corC the set E is a
+    finite union of sets {s : q s + b in Z}, q != 0, in the paper of cosets of Z.
+
+    All statements are for one datum; the assertions for finitely many archimedean places are not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI agents (models listed under automation)"
+  notes: >-
+    The Lean statements were compared with the statements of the paper by AI agents which had not written them.
+    The author takes full responsibility for the text and the mathematics.
+
+alignment:
+  namespace: "AutomorphicPeriods.InducedFunctionals"
+  statements:
+    - source: "Theorem 5.5 (Theorem N)"
+      lean: "AutomorphicPeriods.InducedFunctionals.TheoremN.theoremN"
+      module: "AutomorphicPeriods.InducedFunctionals.TheoremN.Assembly"
+      status: "conditional: on Deferred and Hyp wrappers replacing (Coh1)-(Coh4), (Coh6), and on hideal"
+    - source: "Proposition 5.9, non-vanishing at one real place"
+      lean: "AutomorphicPeriods.InducedFunctionals.Weights.nzero_real"
+      module: "AutomorphicPeriods.InducedFunctionals.Weights.Nzero"
+      status: "partial (D-46); conditional on Deferred and Hyp wrappers, hideal, hk and hlast"
+    - source: "Theorem 6.4 (rigidity) (i)-(iv)"
+      lean: "AutomorphicPeriods.InducedFunctionals.Route2.rigidity"
+      module: "AutomorphicPeriods.InducedFunctionals.Route2.CorC"
+      status: "partial: without the supplement on v_0; conditional on hdiff"
+    - source: "Corollary 6.7"
+      lean: "AutomorphicPeriods.InducedFunctionals.Route2.corC"
+      module: "AutomorphicPeriods.InducedFunctionals.Route2.CorC"
+      status: "conditional: on Jacquet's functionals (Hyp), three Deferred wrappers and hdiff; (T) replaced by these inputs"
+    - source: "Theorem 6.22 (base change), the scalar for given Theta_K, Theta_*"
+      lean: "AutomorphicPeriods.InducedFunctionals.BC.bc_scalar"
+      module: "AutomorphicPeriods.InducedFunctionals.BC.Comparison"
+      status: "partial (D-47); conditional on Deferred and Hyp wrappers; (T) replaced by these inputs"
+    - source: "Corollary 6.23 (ii), without the assertion on the bottom layer"
+      lean: "AutomorphicPeriods.InducedFunctionals.BC.bc_end_to_end"
+      module: "AutomorphicPeriods.InducedFunctionals.BC.EndToEnd"
+      status: "partial (D-45); conditional on Deferred and Hyp wrappers and on hsmul, haug, hl, hw, hLambda, hE; (T) replaced by these inputs"
+
+acknowledgements: "The Mathlib community."

@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Theorem numbers are those of the version of the paper of December 30, 2026.
+version: "v0.4"
+
+project:
+  name: "Multiplicity one for Harish-Chandra modules and automatic continuity (partial Lean formalization)"
+  description: >-
+    Lean 4 / Mathlib formalization accompanying the paper "Multiplicity one for Harish-Chandra modules and
+    automatic continuity" by Fabian Januszewski. For a real reductive group G, a reductive subgroup H and a
+    cohomologically induced Harish-Chandra module V the paper studies the equivariant linear functionals on
+    the K-finite vectors of V for a character of H, without assuming that they are continuous, and gives
+    geometric conditions under which they form a space of dimension at most one and are determined by their
+    restriction to the bottom layer.
+
+    The Comparator configuration selects ten declarations. They prove the algebraic and combinatorial steps of
+    the theorems from the hypotheses stated in them; the geometry (flag varieties, twisted sheaves,
+    localization) enters as hypotheses. In the numbering of the paper: Theorem 6.2 (1), (2)
+    (Localization.theoremA_of_geometry), Proposition 3.1 (TheoremA.multone), the case d_0 = 0 of Theorem 6.9
+    (TheoremAq.theoremAq_one), the bound of Theorem 8.67 (TheoremAq.theoremSp), Theorem 7.11 (GGP.theoremG),
+    Theorem 8.81 (2) (GGP.theoremO_two) and (3), (4) (GGP.theoremO), Theorem 7.1 (1)
+    (TheoremU.UDatum.thmU_one), the classification in Theorem 8.6 (RS.rsorbits) and Theorem 8.10 (RS.rslp).
+  authors:
+    - "Fabian Januszewski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Fabian Januszewski"
+
+# Omitted: repository (the submitted repository is the substantive development, shared by the formalizations of two papers).
+
+classification:
+  arxiv: ["math.RT"]
+  msc2020: ["22E47", "11F70", "14M15", "22E45", "22E46"]
+
+sources:
+  - title: "Multiplicity one for Harish-Chandra modules and automatic continuity"
+    authors:
+      - "Fabian Januszewski"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Preprint, version of December 30, 2026; the arXiv identifier did not exist when this file was written."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the declarations of comparator.json (see alignment). The Lean statements are proved without
+    sorry and depend only on propext, Classical.choice and Quot.sound. They are conditional in the following
+    explicit sense.
+
+    Results of the paper which are not formalized are carried as 10 named wrappers in Deferred/ (9 Prop
+    structures and the Prop definition AnUnitary, which is Proposition 7.10 of the paper; listed in
+    DEFERRED.md), taken as explicit hypotheses; the literature behind AnUnitary is He 2017, Gan-Gross-Prasad
+    2012 and Wallach 1992. Printed hypotheses such as (An) are ordinary binders.
+
+    Some steps proved in the paper are hypotheses of the Lean statements outside Deferred/: the numbers
+    d_r(epsilon) of the graded coinvariants in theoremAq_one (AqNumbers), in theoremO_two and theoremO (hd,
+    hd0; the graded numbers d_r(epsilon) = delta_{r,0}, which follow from assertion (1) of Theorem 8.81 by
+    (R3)) and in theoremSp (hd, hd0; the bound by the open orbit); the graded
+    filtration (hfil); in theoremA_of_geometry the choice of an invertible minor with its weights (hS) and the
+    codimension at least one of a non-open orbit (hc); and the differentiation step hdiff, by which restriction maps Hom_H(V^infinity, psi)
+    into Hom_{h,L}(V, psi) (theoremA_of_geometry, multone, theoremAq_one, theoremSp, theoremG, theoremO). They
+    are listed in DISCREPANCIES.md. The Casselman-Wallach globalization V^infinity is encoded by a topological
+    vector space with a linear map from V of dense image; it is not constructed.
+
+    Conjecture 7.6 and Proposition 7.7 of the paper have no Lean counterpart. The divergences from the printed
+    statements are summarized under fidelity.divergences and listed in DISCREPANCIES.md of the library;
+    partial rows are marked under alignment. The HCMultiplicityOne library imports four modules of the
+    InducedFunctionals library (Datum, Globalization, Route2.Cosets,
+    Witness.Route2.CorCNonVacuity); several statements use its definitions. It is in the same
+    repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "Claude Sonnet 5.5", "Claude Haiku 5.5", "Claude Opus 5.6", "Claude Sonnet 5.6", "Mistral Large 4"]
+      framework: "Claude Code; opencode (Mistral)"
+  spend_usd: "not tracked"
+  notes: >-
+    The author fixed the scope, the results to be formalized and the way in which unformalized inputs are
+    carried. The Lean code, its documentation and this metadata were written by AI agents under these decisions.
+    The author takes full responsibility for the text and the mathematics.
+
+fidelity:
+  divergences: >-
+    Steps proved in the paper and assumed in Lean (DISCREPANCIES.md of the library, D-01, D-03, D-18): the
+    differentiation step hdiff; the numbers d_r(epsilon) in theoremAq_one, theoremSp, theoremO_two and
+    theoremO, for the last two the graded numbers d_r(epsilon) = delta_{r,0}, which follow from assertion (1)
+    of Theorem 8.81 by (R3); the graded filtration hfil.
+
+    theoremO has (An) as a hypothesis of the whole statement, although its conclusion contains assertion (2)
+    of Theorem 8.81, which the paper proves without (An); theoremO_two proves (2) without (An).
+
+    theoremAq_one is the case d_0 = 0 of Theorem 6.9, that is Theorem 6.2 (1) for a datum on X_q; the case d_0
+    > 0, (An) and the other statements which Theorem 6.9 transfers are not part of it.
+
+    theoremSp is stated for the graded numbers and the coordinates of the bottom layer, not for the group
+    Sp_{2n}(R); that the hypotheses (R1), (G1)-(G7) hold is not part of it.
+
+    thmU_one: the subspace LieS is the intersection of l', b_pi and b_sigma by definition, so that the first
+    equality of Theorem 7.1 (1) holds without use of the stabilizer S_C; the identification of LieS with the
+    Lie algebra of S_C is not formalized (D-39). Parts (2), (3) of the theorem are not included.
+
+    rsorbits is the classification of the orbits by representatives; the finiteness of the set of orbits and
+    the assertions (i)-(iii) of Theorem 8.6 on stabilizers, dimensions and open orbits are not included (D-47).
+    In rslp the open orbits are
+    those with trivial torus T_C, and the final sentence of Theorem 8.10 on (G4) is not included.
+
+    theoremA_of_geometry: the localization theorem and the list of the local weights are hypotheses in
+    Deferred/; orbits are encoded by their weights. (G1) and the part of (G3) on the slice and the
+    trivializations have no Lean counterpart; they enter only through these two hypotheses (D-09, D-21).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI agents (models listed under automation)"
+  notes: >-
+    The Lean statements were compared with the statements of the paper by AI agents which had not written them.
+    The author takes full responsibility for the text and the mathematics.
+
+alignment:
+  namespace: "AutomorphicPeriods.HCMultiplicityOne"
+  statements:
+    - source: "Theorem 6.2 (Theorem A) (1), (2)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.Localization.theoremA_of_geometry"
+      module: "AutomorphicPeriods.HCMultiplicityOne.Localization.Assembly"
+      status: "conditional: on two Deferred wrappers (localization) and hdiff"
+    - source: "Proposition 3.1 (multiplicity one)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.TheoremA.multone"
+      module: "AutomorphicPeriods.HCMultiplicityOne.TheoremA.MultOne"
+      status: "conditional: on hdiff; (An) and dim <= 1 are printed hypotheses"
+    - source: "Theorem 6.9 (Theorem A_q), for Theorem 6.2 (1) and d_0 = 0"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.theoremAq_one"
+      module: "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Core"
+      status: "partial; conditional on the graded numbers AqNumbers, hfil and hdiff"
+    - source: "Theorem 8.67 (Sp_{2n}(R), GL_n(R)), the bound"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.theoremSp"
+      module: "AutomorphicPeriods.HCMultiplicityOne.TheoremAq.Core"
+      status: "partial; conditional on the graded numbers hd, hd0, hfil, hdiff and one Deferred wrapper"
+    - source: "Theorem 7.11 (Theorem G)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremG"
+      module: "AutomorphicPeriods.HCMultiplicityOne.GGP.TheoremG"
+      status: "conditional: on two Deferred wrappers (graded numbers, Proposition 7.10), hfil and hdiff"
+    - source: "Theorem 8.81 (Theorem O) (2)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremO_two"
+      module: "AutomorphicPeriods.HCMultiplicityOne.GGP.TheoremG"
+      status: "conditional: on the graded numbers d_r(epsilon) = delta_{r,0}, which follow from assertion (1) of the theorem by (R3) (hd, hd0), and hfil; no (An)"
+    - source: "Theorem 8.81 (Theorem O) (3), (4)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.GGP.theoremO"
+      module: "AutomorphicPeriods.HCMultiplicityOne.GGP.TheoremG"
+      status: "conditional: on the graded numbers d_r(epsilon) = delta_{r,0}, which follow from assertion (1) of the theorem by (R3) (hd, hd0), on hfil and hdiff; (An) is a printed hypothesis of (3), (4)"
+    - source: "Theorem 7.1 (Theorem U) (1)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.TheoremU.UDatum.thmU_one"
+      module: "AutomorphicPeriods.HCMultiplicityOne.TheoremU.Core"
+      status: "partial: Lie S_C replaced by the intersection it equals in the paper (D-39)"
+    - source: "Theorem 8.6 (Rankin-Selberg orbits), classification"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.RS.rsorbits"
+      module: "AutomorphicPeriods.HCMultiplicityOne.RS.OrbitSteps"
+      status: "partial (D-47)"
+    - source: "Theorem 8.10 (Rankin-Selberg orbits, (LP)) (i), (ii)"
+      lean: "AutomorphicPeriods.HCMultiplicityOne.RS.rslp"
+      module: "AutomorphicPeriods.HCMultiplicityOne.RS.LP"
+      status: "partial: without the final sentence of the theorem; open orbits are those with trivial T_C"
+
+acknowledgements: "The Mathlib community."

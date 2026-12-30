@@ -1,0 +1,7 @@
+module
+
+public import AutomorphicPeriods.HCMultiplicityOne.RSComplex.Model
+public import AutomorphicPeriods.HCMultiplicityOne.RSComplex.Positivity
+public import AutomorphicPeriods.HCMultiplicityOne.RSComplex.Inclusion
+public import AutomorphicPeriods.HCMultiplicityOne.RSComplex.Vectors
+public import AutomorphicPeriods.HCMultiplicityOne.RSComplex.Bound
